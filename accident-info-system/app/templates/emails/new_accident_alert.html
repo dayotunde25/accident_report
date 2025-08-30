@@ -1,0 +1,18 @@
+<p>Dear First Responder,</p>
+
+<p>A new accident has been reported via the iReport system. Please see the details below.</p>
+
+<h3>Accident Details (Case ID: {{ accident.id }})</h3>
+<ul>
+    <li><strong>Location:</strong> {{ accident.location }}</li>
+    <li><strong>Time Reported:</strong> {{ accident.reported_at.strftime('%Y-%m-%d %H:%M:%S') }} UTC</li>
+    <li><strong>Severity:</strong> {{ accident.severity.title() }}</li>
+    <li><strong>Description:</strong> {{ accident.description }}</li>
+</ul>
+
+<p>
+    Please log in to the system to view more details and take action.
+</p>
+
+<p>Thank you,</p>
+<p>The iReport System</p>

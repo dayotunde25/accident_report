@@ -1,0 +1,12 @@
+Flask
+Flask-SQLAlchemy
+Flask-WTF
+Flask-Login
+Flask-Mail
+gunicorn
+python-dotenv
+email_validator
+Werkzeug
+requests
+pytest
+pytest-flask

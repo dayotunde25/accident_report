@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1 class="my-4">{{ title }}</h1>
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Case ID</th>
+                        <th>Location</th>
+                        <th>Reported On</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for accident in accidents %}
+                    <tr>
+                        <td>{{ accident.id }}</td>
+                        <td>{{ accident.location }}</td>
+                        <td>{{ accident.reported_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            <span class="badge
+                                {% if accident.severity == 'fatal' %}bg-danger
+                                {% elif accident.severity == 'serious' %}bg-warning
+                                {% else %}bg-info
+                                {% endif %}">
+                                {{ accident.severity.title() }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge
+                                {% if accident.status == 'pending' %}bg-secondary
+                                {% elif accident.status == 'verified' %}bg-success
+                                {% else %}bg-danger
+                                {% endif %}">
+                                {{ accident.status.title() }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('management.accident_detail', accident_id=accident.id) }}" class="btn btn-sm btn-primary">View</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center">No accident reports found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

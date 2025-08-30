@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1 class="my-4">{{ title }} #{{ accident.id }}</h1>
+    <div class="row">
+        <!-- Left Column: Accident Details -->
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Report Details</h4>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>Location:</strong> {{ accident.location }}</li>
+                        <li class="list-group-item"><strong>Coordinates:</strong>
+                            {% if accident.latitude and accident.longitude %}
+                                {{ accident.latitude }}, {{ accident.longitude }}
+                            {% else %}
+                                Not provided
+                            {% endif %}
+                        </li>
+                        <li class="list-group-item"><strong>Description:</strong> {{ accident.description }}</li>
+                        <li class="list-group-item"><strong>Suspected Cause:</strong> {{ accident.cause.replace('_', ' ').title() }}</li>
+                        <li class="list-group-item"><strong>Severity:</strong> <span class="badge bg-warning">{{ accident.severity.title() }}</span></li>
+                        <li class="list-group-item"><strong>Current Status:</strong> <span class="badge bg-info">{{ accident.status.title() }}</span></li>
+                        <li class="list-group-item"><strong>Reported At:</strong> {{ accident.reported_at.strftime('%Y-%m-%d %H:%M:%S') }}</li>
+                        <li class="list-group-item"><strong>Reported By:</strong> {{ accident.reporter.name }} ({{ accident.reporter.email }})</li>
+                    </ul>
+                </div>
+            </div>
+
+            {% if accident.media_path %}
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h4>Uploaded Media</h4>
+                </div>
+                <div class="card-body">
+                    <img src="{{ url_for('static', filename='uploads/' + accident.media_path) }}" class="img-fluid" alt="Accident Media">
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Right Column: Actions -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Actions</h4>
+                </div>
+                <div class="card-body">
+                    <p>Change the status of this report.</p>
+                    <form action="{{ url_for('management.accident_detail', accident_id=accident.id) }}" method="POST">
+                        <div class="d-grid gap-2">
+                            <button type="submit" name="action" value="verify" class="btn btn-success">Verify Report</button>
+                            <button type="submit" name="action" value="reject" class="btn btn-danger">Mark as False</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a href="{{ url_for('management.accident_list') }}" class="btn btn-secondary mt-4">Back to List</a>
+</div>
+{% endblock %}

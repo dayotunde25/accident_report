@@ -1,0 +1,14 @@
+Dear First Responder,
+
+A new accident has been reported via the iReport system. Please see the details below.
+
+Accident Details (Case ID: {{ accident.id }})
+- Location: {{ accident.location }}
+- Time Reported: {{ accident.reported_at.strftime('%Y-%m-%d %H:%M:%S') }} UTC
+- Severity: {{ accident.severity.title() }}
+- Description: {{ accident.description }}
+
+Please log in to the system to view more details and take action.
+
+Thank you,
+The iReport System
